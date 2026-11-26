@@ -1,7 +1,8 @@
 {
   "name": "miata-obd-dashboard",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
+  "description": "1996 Miata NA OBD-II PWA — mock-first gauges and DTCs",
   "type": "module",
   "scripts": {
     "dev": "vite",
