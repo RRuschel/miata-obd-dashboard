@@ -43,7 +43,7 @@ PID support is discovered via Mode 01 `$00` bitmask (mock returns a realistic 96
 
 ## Safety notes
 
-- Drive view keeps primary RPM + speed large; DTC work is secondary.
+- Drive view keeps primary RPM + speed large (mph primary, km/h always shown under it — OBD `$0D` is km/h); DTC work is secondary.
 - **Clear DTCs** requires an explicit confirm dialog (readiness monitors reset).
 - Hobby diagnostic UI — not a certified scan tool.
 

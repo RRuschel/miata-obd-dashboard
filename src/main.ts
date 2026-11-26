@@ -38,7 +38,10 @@ app.innerHTML = `
       </div>
       <div class="speed-block">
         <div class="gauge-label">Road speed</div>
-        <div class="gauge-value" id="speed-value">—<span class="gauge-unit">km/h</span></div>
+        <div class="speed-dual" aria-live="polite">
+          <div class="gauge-value" id="speed-mph">—<span class="gauge-unit">mph</span></div>
+          <div class="speed-alt" id="speed-kmh">— <span class="speed-alt-unit">km/h</span></div>
+        </div>
       </div>
     </section>
 
@@ -107,7 +110,8 @@ const el = {
   btnBle: must<HTMLButtonElement>('#btn-ble'),
   rpmValue: must('#rpm-value'),
   rpmBar: must('#rpm-bar'),
-  speedValue: must('#speed-value'),
+  speedMph: must('#speed-mph'),
+  speedKmh: must('#speed-kmh'),
   coolantValue: must('#coolant-value'),
   throttleValue: must('#throttle-value'),
   loadValue: must('#load-value'),
@@ -175,7 +179,14 @@ function render(state: DashboardState): void {
   const rpmPct = rpm == null ? 0 : Math.min(100, (rpm / 7200) * 100)
   el.rpmBar.style.width = `${rpmPct}%`
 
-  el.speedValue.innerHTML = `${fmt(state.values.speedKmh, 0)}<span class="gauge-unit">km/h</span>`
+  // PID $0D is km/h; mph is derived for the US drive view
+  const kmh = state.values.speedKmh
+  const mph = kmh == null ? null : kmh * 0.621371
+  el.speedMph.innerHTML = `${fmt(mph, 0)}<span class="gauge-unit">mph</span>`
+  el.speedKmh.innerHTML =
+    kmh == null
+      ? `— <span class="speed-alt-unit">km/h</span>`
+      : `${fmt(kmh, 0)} <span class="speed-alt-unit">km/h</span>`
   el.coolantValue.innerHTML = `${fmt(state.values.coolantC, 0)}<span class="metric-unit">°C</span>`
   el.throttleValue.innerHTML = `${fmt(state.values.throttle, 0)}<span class="metric-unit">%</span>`
   el.loadValue.innerHTML = `${fmt(state.values.load, 0)}<span class="metric-unit">%</span>`
